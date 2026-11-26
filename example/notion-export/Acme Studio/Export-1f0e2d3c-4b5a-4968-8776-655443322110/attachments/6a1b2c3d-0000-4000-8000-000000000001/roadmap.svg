@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+<rect width="720" height="240" rx="12" fill="#f7f6f3"/>
+<g font-family="-apple-system, Helvetica, Arial" font-size="15" fill="#37352f">
+<text x="32" y="44" font-weight="700" font-size="18">Roadmap 2026</text>
+<rect x="32" y="72" width="260" height="34" rx="6" fill="#dbeddb"/><text x="46" y="94">Q1 · Website redesign</text>
+<rect x="220" y="122" width="300" height="34" rx="6" fill="#d3e5ef"/><text x="234" y="144">Q2 · Mobile app beta</text>
+<rect x="420" y="172" width="268" height="34" rx="6" fill="#fadec9"/><text x="434" y="194">Q3 · Public launch</text>
+</g></svg>

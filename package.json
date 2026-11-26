@@ -1,0 +1,18 @@
+{
+  "name": "notion-local",
+  "version": "1.0.0",
+  "description": "Turn a Notion export into a local, offline, Notion-looking site you can search and edit. Your notes stay plain Markdown.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "notion-local": "build.mjs" },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "highlight.js": "11.12.0",
+    "katex": "0.19.1",
+    "marked": "18.0.9"
+  }
+}

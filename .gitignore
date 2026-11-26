@@ -1,0 +1,5 @@
+node_modules/
+_site/
+_historique/
+.DS_Store
+*.zip

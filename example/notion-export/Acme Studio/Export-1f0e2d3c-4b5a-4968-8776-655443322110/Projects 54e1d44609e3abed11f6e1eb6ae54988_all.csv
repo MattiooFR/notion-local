@@ -1,0 +1,7 @@
+﻿Name,Status,Tags,Owner,Due,Budget,Website,Shipped
+Website redesign,Done,"Design, Web",Lina,"March 14, 2026",12000,https://example.com,Yes
+Mobile app beta,In progress,"Mobile, Product",Sam,"June 30, 2026",48000,,No
+Public launch,Not started,Marketing,Lina,"September 15, 2026",20000,,No
+Pricing page,In progress,"Web, Marketing",Noah,"May 2, 2026",3000,https://example.com/pricing,No
+Onboarding emails,Done,"Marketing, Product",Sam,"February 20, 2026",1500,,Yes
+Design system,In progress,Design,Noah,"July 10, 2026",9000,,No
