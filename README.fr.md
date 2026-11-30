@@ -77,11 +77,15 @@ node serve.mjs ~/ArchiveNotion          # http://127.0.0.1:3018
 
 ![Éditeur](docs/editor.jpg)
 
-- **✎ Modifier** (⌘E) ouvre la source de la page à côté d'un aperçu en direct. ⌘S enregistre. ⌘B, ⌘I, ⌘K mettent en forme. Les listes continuent sur Entrée.
+- **Tu cliques et tu écris, comme dans Notion.** La page est une pile de blocs. Pas de mode édition, pas de bouton enregistrer. Entrée ajoute un bloc, Retour arrière fusionne, Tab indente. Chaque changement s'enregistre tout seul.
+- **`/` ouvre le menu des blocs** : texte, titres, listes, tâches, citation, encadré, code, équation, tableau, séparateur, sous-page. Les raccourcis Markdown marchent aussi (`# `, `- `, `1. `, `[] `, `> `, ` ``` `, `---`, `$$`), avec ⌘B, ⌘I, ⌘U, ⌘E, ⌘K et ⌘Z.
+- **La poignée à gauche d'un bloc** le déplace à la souris. Un clic dessus ouvre un menu : changer de type, modifier la source Markdown, supprimer.
+- **Le titre, les propriétés d'une fiche et les cellules d'une base** se modifient d'un clic. Les cases se cochent sur place.
+- Un bloc que tu ne touches pas garde son Markdown **au caractère près**. Seuls les blocs modifiés sont réécrits. Une image collée ou déposée est rangée à côté de tes pages.
 - **＋** à côté d'une page dans la barre latérale crée une sous-page. Sur une base, ça crée une fiche avec une ligne vide par propriété.
-- Sur une fiche, les lignes `Propriété : valeur` en haut sont recopiées dans le CSV de la base. Le tableau et le Kanban restent à jour.
-- **Chaque enregistrement garde la version d'avant** dans `_historique/`. Le menu *Versions* la ramène dans l'éditeur.
-- Un enregistrement est **refusé si le fichier a changé sur le disque** depuis l'ouverture. Rien n'est écrasé en silence.
+- Une propriété changée sur une fiche ou dans une cellule est écrite dans la page de la fiche et dans le CSV de la base. Le tableau et le Kanban restent à jour.
+- **Les versions d'avant sont gardées** dans `_historique/`, une copie toutes les dix minutes au plus par fichier. Le menu *Versions* en ramène une.
+- Un enregistrement est **refusé si le fichier a changé sur le disque** depuis le chargement de la page. Rien n'est écrasé en silence.
 - Le serveur n'écoute que `127.0.0.1` et refuse les requêtes venues d'autres sites.
 
 ## Ce que l'export de Notion ne contient pas

@@ -124,4 +124,5 @@
   });
 
   renderSidebar();
+  window.NVApp = { renderSidebar: renderSidebar };
 })();

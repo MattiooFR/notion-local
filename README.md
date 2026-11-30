@@ -76,11 +76,15 @@ node serve.mjs ~/NotionArchive          # http://127.0.0.1:3018
 
 ![Editor](docs/editor.jpg)
 
-- **✎ Modifier** (⌘E) opens the page source next to a live preview rendered by the same engine as the site. ⌘S saves, ⌘B / ⌘I / ⌘K format, lists continue on Enter, Tab indents.
+- **Click and type, like in Notion.** The page is a stack of blocks; there is no edit mode and no save button. Enter adds a block, Backspace merges, Tab indents, and every change is saved on its own.
+- **`/` opens the block menu**: text, headings, lists, to-dos, quote, callout, code, equation, table, divider, sub-page. Markdown shortcuts work too (`# `, `- `, `1. `, `[] `, `> `, ` ``` `, `---`, `$$`), with ⌘B / ⌘I / ⌘U / ⌘E / ⌘K for formatting and ⌘Z to undo.
+- **The handle on the left of a block** moves it by drag and drop, or opens a menu to turn it into another block, edit its Markdown source or delete it.
+- **Title, row properties and database cells** are edited with a click. Checkboxes toggle in place.
+- A block you don't touch keeps its Markdown **byte for byte**; only the blocks you edit are rewritten. Paste or drop an image and it is stored next to your pages.
 - **＋** next to any page in the sidebar creates a sub-page. On a database it creates a new row, with one empty line per property.
-- On a database row, the `Property: value` lines at the top of the page are copied into the database CSV, so the table and the board stay in sync.
-- **Every save keeps the previous version** in `_historique/` (and the CSV too). The *Versions* menu brings an old version back into the editor.
-- A save is **refused if the file changed on disk** since you opened it (another editor, Obsidian, a sync tool…). Nothing is overwritten silently.
+- A property changed on a row or in a table cell is written to both the row page and the database CSV, so the table and the board stay in sync.
+- **Previous versions are kept** in `_historique/` (and the CSV too), at most one copy every ten minutes per file. The *Versions* menu brings one back.
+- A save is **refused if the file changed on disk** since the page was loaded (another editor, Obsidian, a sync tool…). Nothing is overwritten silently.
 - The server listens on `127.0.0.1` only and refuses requests coming from other websites.
 
 Opened as plain files, the site stays read-only.
@@ -97,8 +101,9 @@ These are lost by Notion's export, not by this tool:
 
 - `scripts/clean_export.py` — plans every rename first, then moves files; stops on any collision.
 - `build.mjs` — walks the folders, types each database column (date, number, checkbox, select, multi-select, URL, relation…), matches each CSV row to its page, renders Markdown with [marked](https://github.com/markedjs/marked), equations with [KaTeX](https://katex.org), code with [highlight.js](https://highlightjs.org), and writes one HTML page per Markdown file plus a 5 MB search index for 4,700 pages.
-- `serve.mjs` — serves the same files, plus a small JSON API (page source, preview, save, new page, history).
-- `assets/` — the Notion look (`notion.css`), sidebar and views (`app.js`), search (`search-ui.js`), editor (`edit.js`).
+- `serve.mjs` — serves the same files, plus a small JSON API (page blocks, save, cells, new page, upload, history).
+- `assets/` — the Notion look (`notion.css`), sidebar and views (`app.js`), search (`search-ui.js`), block rendering (`blockdom.js`), editor (`edit.js`).
+- `blocks.mjs` — splits a Markdown page into blocks and joins it back without changing a byte.
 
 The interface is in French for now; pull requests for other languages are welcome.
 
